@@ -520,8 +520,8 @@
         /* ===== TOAST NOTIFICATION - Fixed Top-Right ===== */
         .page-toast {
             position: fixed;
-            top: 80px;
-            right: 30px;
+            top: 10px;
+            right: 3px;
             background: #1e293b;
             border-radius: 12px;
             box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
