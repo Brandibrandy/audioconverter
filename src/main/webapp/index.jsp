@@ -320,11 +320,12 @@
             margin: 20px 0;
         }
         
+        /* FIX: Taller progress bar to show percentage clearly */
         .progress-bar {
             width: 100%;
-            height: 10px;
+            height: 36px;
             background: #e2e8f0;
-            border-radius: 20px;
+            border-radius: 18px;
             overflow: hidden;
         }
         
@@ -333,7 +334,13 @@
             height: 100%;
             background: linear-gradient(90deg, #667eea, #764ba2);
             transition: width 0.3s ease;
-            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
             position: relative;
             overflow: hidden;
         }
@@ -350,6 +357,7 @@
                 rgba(255,255,255,0.3) 50%, 
                 rgba(255,255,255,0) 100%);
             animation: shimmer 1.5s infinite;
+            pointer-events: none;
         }
         
         @keyframes shimmer {
@@ -509,6 +517,7 @@
             transform: translateY(-3px);
         }
         
+        /* Toast Message - Fixed to show properly */
         .toast-message {
             position: fixed;
             bottom: 30px;
@@ -519,12 +528,17 @@
             border-radius: 50px;
             box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
             z-index: 1000;
-            animation: slideInUp 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
-            font-size: 0.85rem;
+            animation: slideInUp 0.3s ease, fadeOut 0.3s ease 3s forwards;
+            font-size: 0.9rem;
             font-weight: 500;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            max-width: 350px;
+        }
+        
+        .toast-message span:first-child {
+            font-size: 1.2rem;
         }
         
         @keyframes slideInUp {
@@ -567,6 +581,11 @@
             font-size: 0.7rem;
         }
         
+        .loading-dots {
+            display: inline-block;
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
         @keyframes dots {
             0%, 20% { content: '.'; }
             40% { content: '..'; }
@@ -575,10 +594,12 @@
         
         @media (max-width: 480px) {
             .container { padding: 16px; }
-            .toast-message { bottom: 20px; right: 20px; left: 20px; text-align: center; justify-content: center; }
+            .toast-message { bottom: 20px; right: 20px; left: 20px; text-align: center; justify-content: center; max-width: none; }
             .main-card { padding: 20px; }
             .file-details-grid { gap: 12px; }
             .file-detail-item { padding: 8px 16px; }
+            .progress-bar { height: 32px; }
+            .progress-fill { font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -644,7 +665,7 @@
             <!-- Inline Loading Indicator -->
             <div id="inlineLoading" class="inline-loading">
                 <div class="loading-spinner-small"></div>
-                <p>Uploading your audio<span class="loading-dots">...</span></p>
+                <p>Uploading your audio<span class="loading-dots"></span></p>
             </div>
             
             <!-- Conversion Animation Section -->
@@ -738,12 +759,22 @@
             document.querySelector('.format-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
         
+        // FIXED: Toast function with proper message validation
         function showToast(message, icon = '✓') {
+            // Ensure message is never empty
+            if (!message || message === '' || message === undefined || message === null) {
+                console.warn('showToast called with empty message, using default');
+                message = 'Notification';
+            }
+            
             const toast = document.createElement('div');
             toast.className = 'toast-message';
             toast.innerHTML = `<span style="font-size: 1.2rem;">${icon}</span> <span>${message}</span>`;
             document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
+            
+            setTimeout(() => {
+                if (toast && toast.remove) toast.remove();
+            }, 3000);
         }
         
         targetFormat.addEventListener('change', function() {
