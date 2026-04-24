@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  audio-converter:
+    build: .
+    container_name: audio-converter-app
+    ports:
+      - "8080:8080"
+    environment:
+      - JAVA_OPTS=-Xms512m -Xmx1024m -Dfile.encoding=UTF-8
+      - FFMPEG_PATH=/usr/bin/ffmpeg
+    volumes:
+      # Persist temp files if needed (optional)
+      - ./temp:/tmp/audio-converter
+      - ./logs:/usr/local/tomcat/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    mem_limit: 1g
+    mem_reservation: 512m
+    cpus: '0.75'
+    networks:
+      - audio-network
+
+networks:
+  audio-network:
+    driver: bridge

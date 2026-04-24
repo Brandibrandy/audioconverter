@@ -1,0 +1,189 @@
+# Maven build artifacts
+target/
+*.war
+*.ear
+*.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Log files
+*.log
+*.log.gz
+logs/
+*.out
+*.err
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+
+# IDE files
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.metadata/
+*.sublime-*
+nbproject/
+nbactions.xml
+*.nbm
+
+# System files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.bak
+*.old
+
+# Docker files
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.dockerignore
+
+# Git files
+.git/
+.gitignore
+.gitattributes
+.gitmodules
+.gitconfig
+.gitkeep
+.gitmodules
+
+# CI/CD files
+.github/
+.gitlab/
+.ci/
+.travis.yml
+Jenkinsfile
+.gitlab-ci.yml
+circle.yml
+azure-pipelines.yml
+
+# Documentation
+README.md
+README.*.md
+LICENSE
+CHANGELOG.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+docs/
+*.md
+*.adoc
+*.rst
+
+# Test files
+src/test/
+test-output/
+*.test
+*.spec
+*.mock
+junit.xml
+TEST-*.xml
+
+# Backup files
+*.backup
+*.orig
+*.rev
+*.old
+*.save
+
+# Archive files
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+*.bz2
+
+# Audio samples (if any)
+*.mp3
+*.wav
+*.ogg
+*.flac
+*.m4a
+sample-audios/
+
+# Node.js (if any frontend tools)
+node_modules/
+package.json
+package-lock.json
+yarn.lock
+webpack.config.js
+gulpfile.js
+Gruntfile.js
+
+# Python (if any scripts)
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+*.cert
+
+# Database files
+*.db
+*.sqlite
+*.h2.db
+*.mv.db
+*.trace.db
+
+# Upload directories (runtime data)
+uploads/
+converted/
+temp/
+logs/
+*.upload
+*.converted
+
+# OS specific
+.vagrant/
+.VAGRANT
+*.vmx
+*.vmdk
+*.vdi
+*.vhd
+
+# Memory dumps
+*.hprof
+*.dump
+*.core
+
+# Secrets
+*.secret
+*.secrets
+secrets/
+.keystore
+.jwt
