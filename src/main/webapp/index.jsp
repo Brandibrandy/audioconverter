@@ -517,56 +517,76 @@
             transform: translateY(-3px);
         }
         
-        /* ===== TOAST NOTIFICATION - Fixed element like success section ===== */
+        /* ===== TOAST NOTIFICATION - Fixed Top-Right ===== */
         .page-toast {
             position: fixed;
-            bottom: 30px;
+            top: 80px;
             right: 30px;
             background: #1e293b;
             border-radius: 12px;
             box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
-            z-index: 1000;
+            z-index: 9999;
             border-left: 4px solid #22c55e;
             opacity: 0;
             visibility: hidden;
             transition: all 0.3s ease;
         }
-        
+
         .page-toast.show {
             opacity: 1;
             visibility: visible;
             animation: slideInRight 0.3s ease;
         }
-        
+
         .page-toast.hide {
             animation: fadeOutToast 0.5s ease forwards;
         }
-        
+
         .toast-content {
             display: flex;
             align-items: center;
             gap: 12px;
             padding: 14px 24px;
         }
-        
+
         .toast-icon {
             font-size: 1.2rem;
             color: white;
         }
-        
+
         .toast-message-text {
             color: white;
             font-size: 0.9rem;
             font-weight: 500;
         }
-        
+
         @keyframes slideInRight {
-            from { transform: translateX(100%); }
-            to { transform: translateX(0); }
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
-        
+
         @keyframes fadeOutToast {
             to { opacity: 0; visibility: hidden; }
+        }
+
+        /* Mobile responsive - adjust for small screens */
+        @media (max-width: 768px) {
+            .page-toast {
+                top: 70px;
+                right: 15px;
+                left: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-toast {
+                top: 60px;
+                right: 10px;
+                left: 10px;
+            }
+            .toast-content {
+                justify-content: center;
+            }
         }
         
         .error-message {
