@@ -320,7 +320,7 @@
             margin: 20px 0;
         }
         
-        /* FIX: Taller progress bar to show percentage clearly */
+        /* Taller progress bar to show percentage clearly */
         .progress-bar {
             width: 100%;
             height: 36px;
@@ -517,36 +517,55 @@
             transform: translateY(-3px);
         }
         
-        /* Toast Message - Fixed to show properly */
-        .toast-message {
+        /* ===== TOAST NOTIFICATION - Fixed element like success section ===== */
+        .page-toast {
             position: fixed;
             bottom: 30px;
             right: 30px;
             background: #1e293b;
-            color: white;
-            padding: 14px 28px;
-            border-radius: 50px;
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
             z-index: 1000;
-            animation: slideInUp 0.3s ease, fadeOut 0.3s ease 3s forwards;
-            font-size: 0.9rem;
-            font-weight: 500;
+            border-left: 4px solid #22c55e;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .page-toast.show {
+            opacity: 1;
+            visibility: visible;
+            animation: slideInRight 0.3s ease;
+        }
+        
+        .page-toast.hide {
+            animation: fadeOutToast 0.5s ease forwards;
+        }
+        
+        .toast-content {
             display: flex;
             align-items: center;
             gap: 12px;
-            max-width: 350px;
+            padding: 14px 24px;
         }
         
-        .toast-message span:first-child {
+        .toast-icon {
             font-size: 1.2rem;
+            color: white;
         }
         
-        @keyframes slideInUp {
-            from { transform: translateY(100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+        .toast-message-text {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
         }
         
-        @keyframes fadeOut {
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        @keyframes fadeOutToast {
             to { opacity: 0; visibility: hidden; }
         }
         
@@ -594,7 +613,8 @@
         
         @media (max-width: 480px) {
             .container { padding: 16px; }
-            .toast-message { bottom: 20px; right: 20px; left: 20px; text-align: center; justify-content: center; max-width: none; }
+            .page-toast { bottom: 20px; right: 20px; left: 20px; }
+            .toast-content { justify-content: center; }
             .main-card { padding: 20px; }
             .file-details-grid { gap: 12px; }
             .file-detail-item { padding: 8px 16px; }
@@ -690,6 +710,14 @@
                 <div><button onclick="resetAll()" class="btn-reset">🔄 Convert another audio</button></div>
             </div>
             
+            <!-- Fixed Toast Notification Element -->
+            <div id="pageToast" class="page-toast">
+                <div class="toast-content">
+                    <span class="toast-icon" id="toastIcon">✓</span>
+                    <span class="toast-message-text" id="toastMessage"></span>
+                </div>
+            </div>
+            
             <!-- Supported Formats -->
             <div class="supported-formats">
                 <h4>📋 Supported formats</h4>
@@ -734,6 +762,9 @@
         const progressText = document.getElementById('progressText');
         const timeElapsed = document.getElementById('timeElapsed');
         const inlineLoading = document.getElementById('inlineLoading');
+        const pageToast = document.getElementById('pageToast');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastMessage = document.getElementById('toastMessage');
         
         let selectedFile = null;
         let startTime = null;
@@ -741,6 +772,7 @@
         let progressInterval = null;
         let pollInterval = null;
         let safetyTimeout = null;
+        let toastTimeout = null;
         
         const formatDescriptions = {
             'mp3': '🎵 MP3 — Most compatible, great quality',
@@ -753,13 +785,7 @@
             'opus': '⚡ OPUS — Modern, low latency'
         };
         
-        function selectFormat(format) {
-            targetFormat.value = format;
-            targetFormat.dispatchEvent(new Event('change'));
-            document.querySelector('.format-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        
-        // FIXED: Toast function with proper message validation
+        // Show toast notification (fixed element like success section)
         function showToast(message, icon = '✓') {
             // Ensure message is never empty
             if (!message || message === '' || message === undefined || message === null) {
@@ -767,14 +793,33 @@
                 message = 'Notification';
             }
             
-            const toast = document.createElement('div');
-            toast.className = 'toast-message';
-            toast.innerHTML = `<span style="font-size: 1.2rem;">${icon}</span> <span>${message}</span>`;
-            document.body.appendChild(toast);
+            // Clear any existing timeout
+            if (toastTimeout) clearTimeout(toastTimeout);
             
-            setTimeout(() => {
-                if (toast && toast.remove) toast.remove();
+            // Remove hide class if exists
+            pageToast.classList.remove('hide');
+            
+            // Update content
+            toastIcon.textContent = icon;
+            toastMessage.textContent = message;
+            
+            // Show the toast
+            pageToast.classList.add('show');
+            
+            // Auto hide after 3 seconds
+            toastTimeout = setTimeout(() => {
+                pageToast.classList.add('hide');
+                setTimeout(() => {
+                    pageToast.classList.remove('show');
+                    pageToast.classList.remove('hide');
+                }, 500);
             }, 3000);
+        }
+        
+        function selectFormat(format) {
+            targetFormat.value = format;
+            targetFormat.dispatchEvent(new Event('change'));
+            document.querySelector('.format-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
         
         targetFormat.addEventListener('change', function() {
