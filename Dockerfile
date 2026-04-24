@@ -33,7 +33,7 @@ ENV CATALINA_HOME=/usr/local/tomcat
 ENV JAVA_OPTS="-Xms512m -Xmx1024m -Dfile.encoding=UTF-8"
 ENV FFMPEG_PATH=/usr/bin/ffmpeg
 
-# Disable the shutdown port (prevents health check warnings)
+# Disable the shutdown port
 RUN sed -i 's/port="8005"/port="-1"/' ${CATALINA_HOME}/conf/server.xml
 
 # Remove default ROOT app
@@ -45,7 +45,7 @@ RUN mkdir -p /tmp/audio-converter && \
     mkdir -p ${CATALINA_HOME}/temp/audio-converter && \
     chmod 777 ${CATALINA_HOME}/temp/audio-converter
 
-# Copy WAR from builder stage
+# Copy WAR from builder stage and rename to ROOT.war
 COPY --from=builder /app/target/audio-converter.war ${CATALINA_HOME}/webapps/ROOT.war
 
 # Expose port
