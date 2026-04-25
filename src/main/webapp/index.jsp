@@ -645,6 +645,12 @@
 </head>
 <body>
     <jsp:include page="header.jsp" />
+    <div id="pageToast" class="page-toast">
+                <div class="toast-content">
+                    <span class="toast-icon" id="toastIcon">✓</span>
+                    <span class="toast-message-text" id="toastMessage"></span>
+                </div>
+            </div>
     
     <div class="container">
         <div class="hero">
@@ -731,12 +737,7 @@
             </div>
             
             <!-- Fixed Toast Notification Element -->
-            <div id="pageToast" class="page-toast">
-                <div class="toast-content">
-                    <span class="toast-icon" id="toastIcon">✓</span>
-                    <span class="toast-message-text" id="toastMessage"></span>
-                </div>
-            </div>
+            
             
             <!-- Supported Formats -->
             <div class="supported-formats">
