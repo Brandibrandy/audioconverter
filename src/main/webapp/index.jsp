@@ -39,27 +39,26 @@
         
         .hero {
             text-align: center;
-            padding: 40px 20px;
+            padding: 26px 20px 22px;
             color: white;
         }
-        
-        .hero h1 {
-            font-size: clamp(2rem, 7vw, 3rem);
-            font-weight: 800;
-            margin-bottom: 12px;
-            animation: fadeInDown 0.6s ease;
-            letter-spacing: -0.02em;
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
         
         .hero p {
             font-size: clamp(1rem, 4vw, 1.2rem);
             opacity: 0.92;
             animation: fadeInUp 0.6s ease;
-        }
-        
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
         }
         
         @keyframes fadeInUp {
@@ -216,26 +215,138 @@
             font-size: 0.9rem;
         }
         
+        .format-picker {
+            position: relative;
+        }
+
         .format-select {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
             width: 100%;
-            padding: 14px 16px;
-            border: 2px solid #e2e8f0;
-            border-radius: 16px;
+            min-height: 54px;
+            padding: 12px 16px;
+            border: 1px solid #d8e0ec;
+            border-radius: 13px;
+            background: #fff;
+            color: #263248;
+            font: inherit;
             font-size: 0.95rem;
-            transition: all 0.3s ease;
             cursor: pointer;
-            background: white;
-            font-family: 'Inter', sans-serif;
+            text-align: left;
+            transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
         }
         
         .format-select:hover {
-            border-color: #667eea;
+            border-color: #a5b4fc;
         }
         
-        .format-select:focus {
+        .format-select:focus-visible {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.13);
+        }
+
+        .format-select[aria-expanded="true"] {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.13);
+        }
+
+        .format-select-chevron {
+            flex: 0 0 auto;
+            color: #64748b;
+            font-size: 1.15rem;
+            line-height: 1;
+            transition: transform 160ms ease;
+        }
+
+        .format-select[aria-expanded="true"] .format-select-chevron {
+            transform: rotate(180deg);
+        }
+
+        .format-options {
+            position: absolute;
+            z-index: 30;
+            top: calc(100% + 8px);
+            right: 0;
+            left: 0;
+            max-height: min(360px, 50vh);
+            overflow-y: auto;
+            padding: 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+            overscroll-behavior: contain;
+            animation: formatMenuIn 140ms ease-out;
+        }
+
+        .format-picker.is-above .format-options {
+            top: auto;
+            bottom: calc(100% + 8px);
+        }
+
+        .format-options[hidden] {
+            display: none;
+        }
+
+        .format-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 54px;
+            padding: 10px 12px;
+            border-radius: 11px;
+            color: #25324a;
+            cursor: pointer;
+            transition: background-color 120ms ease;
+        }
+
+        .format-option:hover,
+        .format-option.is-active {
+            background: #f1f5ff;
+        }
+
+        .format-option[aria-selected="true"] {
+            background: #eef2ff;
+        }
+
+        .format-option-copy {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .format-option-code {
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .format-option-description {
+            color: #64748b;
+            font-size: 0.76rem;
+            line-height: 1.35;
+        }
+
+        .format-option-check {
+            flex: 0 0 auto;
+            color: #4f46e5;
+            font-size: 1rem;
+            font-weight: 700;
+            opacity: 0;
+        }
+
+        .format-option[aria-selected="true"] .format-option-check {
+            opacity: 1;
+        }
+
+        @keyframes formatMenuIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .format-info {
@@ -287,31 +398,111 @@
             z-index: 1;
         }
         
-        /* Inline Loading Indicator */
+        /* Upload progress */
         .inline-loading {
             display: none;
             margin-top: 20px;
-            padding: 20px;
-            background: #f8fafc;
+            padding: clamp(18px, 4vw, 24px);
+            border: 1px solid #e5eaf4;
             border-radius: 20px;
-            text-align: center;
+            background: linear-gradient(135deg, #ffffff, #f7f8ff);
+            box-shadow: 0 12px 28px rgba(37, 48, 85, 0.07);
             animation: fadeIn 0.3s ease;
         }
-        
-        .inline-loading .loading-spinner-small {
-            width: 40px;
-            height: 40px;
-            margin: 0 auto 15px;
-            border: 3px solid #e2e8f0;
-            border-top: 3px solid #667eea;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
+
+        .upload-progress-heading,
+        .upload-progress-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
         }
-        
-        .inline-loading p {
-            color: #667eea;
+
+        .upload-progress-heading {
+            margin-bottom: 14px;
+        }
+
+        .upload-progress-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-size: 0.9rem;
-            font-weight: 500;
+            font-weight: 600;
+            color: #25304a;
+        }
+
+        .upload-progress-indicator {
+            width: 9px;
+            height: 9px;
+            flex: 0 0 9px;
+            border-radius: 50%;
+            background: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+            animation: uploadPulse 1.5s ease-in-out infinite;
+        }
+
+        .upload-progress-percent {
+            color: #4f46e5;
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .upload-progress-track {
+            width: 100%;
+            height: 12px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #e8ebf5;
+        }
+
+        .upload-progress-fill {
+            position: relative;
+            width: 0;
+            height: 100%;
+            overflow: hidden;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6 55%, #3b82f6);
+            transition: width 160ms ease-out;
+        }
+
+        .upload-progress-fill::after {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.35) 48%, transparent 76%);
+            content: "";
+            animation: uploadShimmer 1.8s linear infinite;
+        }
+
+        .upload-progress-fill.is-indeterminate {
+            width: 35%;
+            animation: uploadIndeterminate 1.2s ease-in-out infinite alternate;
+        }
+
+        .upload-progress-details {
+            margin-top: 11px;
+            color: #64748b;
+            font-size: 0.76rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .upload-progress-details span:last-child {
+            text-align: right;
+        }
+
+        @keyframes uploadPulse {
+            50% { opacity: 0.55; transform: scale(0.82); }
+        }
+
+        @keyframes uploadShimmer {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        @keyframes uploadIndeterminate {
+            from { transform: translateX(0); }
+            to { transform: translateX(185%); }
         }
         
         .conversion-section {
@@ -671,22 +862,17 @@
         }
 
         .hero {
-            padding: 54px 20px 34px;
+            padding: 26px 20px 22px;
             color: #172554;
         }
 
-        .hero h1 {
-            margin-bottom: 14px;
-            font-size: clamp(2.15rem, 6vw, 3.45rem);
-            letter-spacing: -0.055em;
-        }
-
         .hero p {
-            max-width: 580px;
+            max-width: 620px;
             margin: 0 auto;
             color: #59677f;
-            font-size: clamp(1rem, 2.4vw, 1.15rem);
-            line-height: 1.7;
+            font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+            font-weight: 500;
+            line-height: 1.6;
         }
 
         .main-card {
@@ -723,18 +909,6 @@
         .format-section label {
             margin-bottom: 12px;
             color: #25324a;
-        }
-
-        .format-select {
-            min-height: 52px;
-            border: 1px solid #d8e0ec;
-            border-radius: 13px;
-            color: #263248;
-        }
-
-        .format-select:focus {
-            border-color: #6366f1;
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.13);
         }
 
         .convert-btn {
@@ -814,7 +988,6 @@
         }
 
         body.dark-mode .hero,
-        body.dark-mode .hero h1,
         body.dark-mode .format-section label,
         body.dark-mode .upload-area h3,
         body.dark-mode .supported-formats h4 {
@@ -840,10 +1013,54 @@
             background: #18253b;
         }
 
+        body.dark-mode .upload-progress-title {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .upload-progress-percent {
+            color: #a5b4fc;
+        }
+
+        body.dark-mode .upload-progress-details {
+            color: #a7b4c8;
+        }
+
+        body.dark-mode .upload-progress-track {
+            background: #29374d;
+        }
+
         body.dark-mode .format-select {
             border-color: #3a4960;
             background: #101a2b;
             color: #e2e8f0;
+        }
+
+        body.dark-mode .format-select-chevron {
+            color: #a7b4c8;
+        }
+
+        body.dark-mode .format-options {
+            border-color: #334155;
+            background: #101a2b;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+        }
+
+        body.dark-mode .format-option {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .format-option:hover,
+        body.dark-mode .format-option.is-active,
+        body.dark-mode .format-option[aria-selected="true"] {
+            background: #1e293b;
+        }
+
+        body.dark-mode .format-option-description {
+            color: #a7b4c8;
+        }
+
+        body.dark-mode .format-option-check {
+            color: #a5b4fc;
         }
 
         body.dark-mode .supported-formats {
@@ -879,7 +1096,7 @@
             }
 
             .hero {
-                padding: 42px 12px 28px;
+                padding: 20px 12px 16px;
             }
         }
 
@@ -889,7 +1106,7 @@
             }
 
             .hero {
-                padding: 38px 8px 24px;
+                padding: 18px 8px 14px;
             }
 
             .main-card {
@@ -899,6 +1116,16 @@
 
             .upload-area {
                 padding: 38px 16px;
+            }
+
+            .upload-progress-details {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .upload-progress-details span:last-child {
+                text-align: left;
             }
 
             .page-toast {
@@ -937,7 +1164,7 @@
     
     <div class="container">
         <div class="hero">
-            <h1>🎵 Audio Converter</h1>
+            <h1 class="visually-hidden">Audio Converter</h1>
             <p>Convert your audio to the format you need. Fast, simple, and no account required.</p>
         </div>
         
@@ -972,18 +1199,83 @@
             
             <!-- Format Selection -->
             <div class="format-section">
-                <label for="targetFormat">🎯 Convert to</label>
-                <select id="targetFormat" class="format-select" required>
-                    <option value="">Select format...</option>
-                    <option value="mp3">MP3 — Most compatible, great quality</option>
-                    <option value="wav">WAV — Uncompressed, studio quality</option>
-                    <option value="ogg">OGG — Open source, efficient</option>
-                    <option value="aac">AAC — Advanced Audio Coding</option>
-                    <option value="flac">FLAC — Lossless, perfect archive</option>
-                    <option value="m4a">M4A — Apple optimized</option>
-                    <option value="wma">WMA — Windows compatible</option>
-                    <option value="opus">OPUS — Modern, high efficiency</option>
-                </select>
+                <label id="formatSelectLabel" for="formatPickerButton">🎯 Convert to</label>
+                <div class="format-picker" id="formatPicker">
+                    <button id="formatPickerButton" class="format-select" type="button"
+                            role="combobox" aria-labelledby="formatSelectLabel formatPickerValue"
+                            aria-haspopup="listbox" aria-expanded="false" aria-controls="formatOptions">
+                        <span id="formatPickerValue">Select format...</span>
+                        <span class="format-select-chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div id="formatOptions" class="format-options" role="listbox"
+                         aria-labelledby="formatSelectLabel" hidden>
+                        <div id="format-option-mp3" class="format-option" role="option"
+                             aria-selected="false" data-value="mp3">
+                            <span class="format-option-copy">
+                                <span class="format-option-code">MP3</span>
+                                <span class="format-option-description">Most compatible, great quality</span>
+                            </span>
+                            <span class="format-option-check" aria-hidden="true">✓</span>
+                        </div>
+                        <div id="format-option-wav" class="format-option" role="option"
+                             aria-selected="false" data-value="wav">
+                            <span class="format-option-copy">
+                                <span class="format-option-code">WAV</span>
+                                <span class="format-option-description">Uncompressed, studio quality</span>
+                            </span>
+                            <span class="format-option-check" aria-hidden="true">✓</span>
+                        </div>
+                        <div id="format-option-ogg" class="format-option" role="option"
+                             aria-selected="false" data-value="ogg">
+                            <span class="format-option-copy">
+                                <span class="format-option-code">OGG</span>
+                                <span class="format-option-description">Open source, efficient</span>
+                            </span>
+                            <span class="format-option-check" aria-hidden="true">✓</span>
+                        </div>
+                        <div id="format-option-aac" class="format-option" role="option"
+                             aria-selected="false" data-value="aac">
+                            <span class="format-option-copy">
+                                <span class="format-option-code">AAC</span>
+                                <span class="format-option-description">Advanced Audio Coding</span>
+                            </span>
+                            <span class="format-option-check" aria-hidden="true">✓</span>
+                        </div>
+                        <div id="format-option-flac" class="format-option" role="option"
+                             aria-selected="false" data-value="flac">
+                            <span class="format-option-copy">
+                                <span class="format-option-code">FLAC</span>
+                                <span class="format-option-description">Lossless, perfect archive</span>
+                            </span>
+                            <span class="format-option-check" aria-hidden="true">✓</span>
+                        </div>
+                        <div id="format-option-m4a" class="format-option" role="option"
+                             aria-selected="false" data-value="m4a">
+                            <span class="format-option-copy">
+                                <span class="format-option-code">M4A</span>
+                                <span class="format-option-description">Apple optimized</span>
+                            </span>
+                            <span class="format-option-check" aria-hidden="true">✓</span>
+                        </div>
+                        <div id="format-option-wma" class="format-option" role="option"
+                             aria-selected="false" data-value="wma">
+                            <span class="format-option-copy">
+                                <span class="format-option-code">WMA</span>
+                                <span class="format-option-description">Windows compatible</span>
+                            </span>
+                            <span class="format-option-check" aria-hidden="true">✓</span>
+                        </div>
+                        <div id="format-option-opus" class="format-option" role="option"
+                             aria-selected="false" data-value="opus">
+                            <span class="format-option-copy">
+                                <span class="format-option-code">OPUS</span>
+                                <span class="format-option-description">Modern, high efficiency</span>
+                            </span>
+                            <span class="format-option-check" aria-hidden="true">✓</span>
+                        </div>
+                    </div>
+                </div>
+                <input id="targetFormat" name="targetFormat" type="hidden" value="">
                 <div class="format-info" id="formatInfo"></div>
             </div>
             
@@ -992,10 +1284,24 @@
                 <span class="btn-text">🎚️ Convert Audio</span>
             </button>
             
-            <!-- Inline Loading Indicator -->
+            <!-- Upload Progress -->
             <div id="inlineLoading" class="inline-loading">
-                <div class="loading-spinner-small"></div>
-                <p>Uploading your audio<span class="loading-dots"></span></p>
+                <div class="upload-progress-heading">
+                    <div class="upload-progress-title">
+                        <span class="upload-progress-indicator" aria-hidden="true"></span>
+                        <span id="uploadStatusText" role="status" aria-live="polite">Uploading your audio</span>
+                    </div>
+                    <strong id="uploadPercent" class="upload-progress-percent">0.0%</strong>
+                </div>
+                <div id="uploadProgressBar" class="upload-progress-track" role="progressbar"
+                     aria-label="Audio upload progress" aria-valuemin="0"
+                     aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 percent uploaded">
+                    <div id="uploadProgressFill" class="upload-progress-fill"></div>
+                </div>
+                <div class="upload-progress-details">
+                    <span id="uploadTransfer">Waiting to send file</span>
+                    <span id="uploadFileSize"></span>
+                </div>
             </div>
             
             <!-- Conversion Animation Section -->
@@ -1065,6 +1371,11 @@
         const displayFileFormat = document.getElementById('displayFileFormat');
         const convertBtn = document.getElementById('convertBtn');
         const targetFormat = document.getElementById('targetFormat');
+        const formatPicker = document.getElementById('formatPicker');
+        const formatPickerButton = document.getElementById('formatPickerButton');
+        const formatPickerValue = document.getElementById('formatPickerValue');
+        const formatOptions = document.getElementById('formatOptions');
+        const formatOptionItems = Array.from(formatOptions.querySelectorAll('[role="option"]'));
         const formatInfo = document.getElementById('formatInfo');
         const errorMessage = document.getElementById('errorMessage');
         const conversionSection = document.getElementById('conversionSection');
@@ -1075,6 +1386,12 @@
         const progressText = document.getElementById('progressText');
         const timeElapsed = document.getElementById('timeElapsed');
         const inlineLoading = document.getElementById('inlineLoading');
+        const uploadStatusText = document.getElementById('uploadStatusText');
+        const uploadPercent = document.getElementById('uploadPercent');
+        const uploadProgressBar = document.getElementById('uploadProgressBar');
+        const uploadProgressFill = document.getElementById('uploadProgressFill');
+        const uploadTransfer = document.getElementById('uploadTransfer');
+        const uploadFileSize = document.getElementById('uploadFileSize');
         const pageToast = document.getElementById('pageToast');
         const toastIcon = document.getElementById('toastIcon');
         const toastMessage = document.getElementById('toastMessage');
@@ -1085,6 +1402,7 @@
         let pollInterval = null;
         let toastTimeout = null;
         let errorTimeout = null;
+        let activeFormatOption = 0;
         
         const formatDescriptions = {
             'mp3': '🎵 MP3 — Most compatible, great quality',
@@ -1116,14 +1434,118 @@
             }, 4000);
         }
         
-        function selectFormat(format) {
+        function setActiveFormatOption(index) {
+            if (!formatOptionItems.length) return;
+            activeFormatOption = (index + formatOptionItems.length) % formatOptionItems.length;
+            formatOptionItems.forEach((option, optionIndex) => {
+                option.classList.toggle('is-active', optionIndex === activeFormatOption);
+            });
+            const activeOption = formatOptionItems[activeFormatOption];
+            formatPickerButton.setAttribute('aria-activedescendant', activeOption.id);
+            activeOption.scrollIntoView({ block: 'nearest' });
+        }
+
+        function setFormatPickerOpen(open) {
+            formatOptions.hidden = !open;
+            formatPickerButton.setAttribute('aria-expanded', String(open));
+            if (open) {
+                const triggerBounds = formatPickerButton.getBoundingClientRect();
+                const safeSpace = 12;
+                const availableAbove = Math.max(0, triggerBounds.top - safeSpace);
+                const availableBelow = Math.max(0, window.innerHeight - triggerBounds.bottom - safeSpace);
+                const preferredHeight = Math.min(360, window.innerHeight * 0.5);
+                const placeAbove = availableBelow < preferredHeight && availableAbove > availableBelow;
+                const availableSpace = placeAbove ? availableAbove : availableBelow;
+                formatPicker.classList.toggle('is-above', placeAbove);
+                formatOptions.style.maxHeight = Math.max(96, Math.min(preferredHeight, availableSpace)) + 'px';
+                const selectedIndex = formatOptionItems.findIndex(
+                    (option) => option.dataset.value === targetFormat.value
+                );
+                setActiveFormatOption(selectedIndex >= 0 ? selectedIndex : 0);
+            } else {
+                formatPicker.classList.remove('is-above');
+                formatPickerButton.removeAttribute('aria-activedescendant');
+                formatOptionItems.forEach((option) => option.classList.remove('is-active'));
+            }
+        }
+
+        function setTargetFormat(format) {
             targetFormat.value = format;
-            targetFormat.dispatchEvent(new Event('change'));
+            targetFormat.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        function chooseFormatOption(format) {
+            setTargetFormat(format);
+            setFormatPickerOpen(false);
+            formatPickerButton.focus();
+        }
+
+        function selectFormat(format) {
+            setTargetFormat(format);
             document.querySelector('.format-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
+
+        formatPickerButton.addEventListener('click', () => {
+            setFormatPickerOpen(formatOptions.hidden);
+        });
+
+        formatPickerButton.addEventListener('keydown', (event) => {
+            const isOpen = !formatOptions.hidden;
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
+                const direction = event.key === 'ArrowDown' ? 1 : -1;
+                if (!isOpen) {
+                    setFormatPickerOpen(true);
+                    if (direction < 0) setActiveFormatOption(formatOptionItems.length - 1);
+                } else {
+                    setActiveFormatOption(activeFormatOption + direction);
+                }
+            } else if (event.key === 'Home' || event.key === 'End') {
+                event.preventDefault();
+                if (!isOpen) setFormatPickerOpen(true);
+                setActiveFormatOption(event.key === 'Home' ? 0 : formatOptionItems.length - 1);
+            } else if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                if (isOpen) {
+                    chooseFormatOption(formatOptionItems[activeFormatOption].dataset.value);
+                } else {
+                    setFormatPickerOpen(true);
+                }
+            } else if (event.key === 'Escape' && isOpen) {
+                event.preventDefault();
+                setFormatPickerOpen(false);
+            } else if (event.key === 'Tab' && isOpen) {
+                setFormatPickerOpen(false);
+            }
+        });
+
+        formatOptions.addEventListener('click', (event) => {
+            const option = event.target.closest('[role="option"]');
+            if (option) chooseFormatOption(option.dataset.value);
+        });
+
+        formatOptions.addEventListener('pointermove', (event) => {
+            const option = event.target.closest('[role="option"]');
+            const optionIndex = formatOptionItems.indexOf(option);
+            if (optionIndex >= 0) setActiveFormatOption(optionIndex);
+        });
+
+        document.addEventListener('pointerdown', (event) => {
+            if (!formatPicker.contains(event.target)) setFormatPickerOpen(false);
+        });
         
         targetFormat.addEventListener('change', function() {
             const format = this.value;
+            const selectedOption = formatOptionItems.find((option) => option.dataset.value === format);
+            formatPickerValue.textContent = selectedOption
+                ? selectedOption.querySelector('.format-option-code').textContent
+                : 'Select format...';
+            formatOptionItems.forEach((option) => {
+                option.setAttribute('aria-selected', String(option === selectedOption));
+            });
+            if (selectedOption && !formatOptions.hidden) {
+                setActiveFormatOption(formatOptionItems.indexOf(selectedOption));
+            }
             if (format && formatDescriptions[format]) {
                 formatInfo.textContent = formatDescriptions[format];
                 formatInfo.style.color = '#667eea';
@@ -1218,8 +1640,8 @@
             }, 200);
             
             convertBtn.disabled = true;
-            targetFormat.value = '';
-            formatInfo.textContent = '';
+            setTargetFormat('');
+            setFormatPickerOpen(false);
             showToast('File selection cleared', '📁');
         }
         
@@ -1278,31 +1700,88 @@
             timeElapsed.textContent = minutes > 0 ? `Elapsed: ${minutes}m ${seconds}s` : `Elapsed: ${seconds}s`;
         }
         
-        async function uploadFile() {
+        function uploadFile() {
             const formData = new FormData();
             formData.append('audioFile', selectedFile);
             formData.append('targetFormat', targetFormat.value);
             
-            // Show inline loading animation
+            uploadStatusText.textContent = 'Uploading your audio';
+            uploadPercent.textContent = '0.0%';
+            uploadProgressFill.style.width = '0%';
+            uploadProgressFill.classList.remove('is-indeterminate');
+            uploadProgressBar.setAttribute('aria-valuenow', '0');
+            uploadProgressBar.setAttribute('aria-valuetext', '0 percent uploaded');
+            uploadTransfer.textContent = '0 B sent';
+            uploadFileSize.textContent = 'File size: ' + formatFileSize(selectedFile.size);
             if (inlineLoading) inlineLoading.style.display = 'block';
             convertBtn.disabled = true;
-            
-            try {
-                const response = await fetch('${pageContext.request.contextPath}/upload', { method: 'POST', body: formData });
-                
-                // Hide inline loading
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '${pageContext.request.contextPath}/upload');
+
+            xhr.upload.addEventListener('progress', (event) => {
+                if (!event.lengthComputable || event.total <= 0) {
+                    uploadPercent.textContent = '…';
+                    uploadProgressFill.classList.add('is-indeterminate');
+                    uploadProgressFill.style.removeProperty('width');
+                    uploadProgressBar.removeAttribute('aria-valuenow');
+                    uploadProgressBar.setAttribute('aria-valuetext', 'Upload in progress');
+                    uploadTransfer.textContent = formatFileSize(event.loaded) + ' sent';
+                    return;
+                }
+
+                const loaded = Math.min(event.loaded, event.total);
+                const percentage = loaded / event.total * 100;
+                uploadProgressFill.classList.remove('is-indeterminate');
+                uploadProgressFill.style.width = percentage + '%';
+                uploadPercent.textContent = percentage.toFixed(1) + '%';
+                uploadProgressBar.setAttribute('aria-valuenow', percentage.toFixed(1));
+                uploadProgressBar.setAttribute('aria-valuetext',
+                    percentage.toFixed(1) + ' percent uploaded, ' +
+                    formatFileSize(loaded) + ' of ' + formatFileSize(event.total) + ' sent');
+                uploadTransfer.textContent =
+                    formatFileSize(loaded) + ' of ' + formatFileSize(event.total) + ' sent';
+            });
+
+            xhr.upload.addEventListener('load', (event) => {
+                uploadStatusText.textContent = 'Upload sent — waiting for server';
+                uploadProgressFill.classList.remove('is-indeterminate');
+                uploadProgressFill.style.width = '100%';
+                uploadPercent.textContent = '100.0%';
+                uploadProgressBar.setAttribute('aria-valuenow', '100');
+                uploadProgressBar.setAttribute('aria-valuetext', '100 percent uploaded');
+                if (event.lengthComputable && event.total > 0) {
+                    uploadTransfer.textContent =
+                        formatFileSize(event.total) + ' of ' + formatFileSize(event.total) + ' sent';
+                } else {
+                    uploadTransfer.textContent = formatFileSize(selectedFile.size) + ' file sent';
+                }
+            });
+
+            xhr.addEventListener('load', () => {
                 if (inlineLoading) inlineLoading.style.display = 'none';
-                
-                if (response.ok) {
+                if (xhr.status >= 200 && xhr.status < 300) {
                     startConversion();
                 } else {
                     convertBtn.disabled = false;
                     showError('Upload failed. Check the file and try again.');
                 }
-            } catch (err) {
+            });
+
+            const handleUploadFailure = (message) => {
                 if (inlineLoading) inlineLoading.style.display = 'none';
                 convertBtn.disabled = false;
-                showError('Upload failed: ' + err.message);
+                showError(message);
+            };
+            xhr.addEventListener('error', () =>
+                handleUploadFailure('Upload failed. Check your connection and try again.'));
+            xhr.addEventListener('abort', () =>
+                handleUploadFailure('Upload was cancelled. Please try again.'));
+
+            try {
+                xhr.send(formData);
+            } catch (error) {
+                handleUploadFailure('Could not start the upload: ' + error.message);
             }
         }
         

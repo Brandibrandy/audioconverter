@@ -62,14 +62,13 @@
 
     .site-brand-icon {
         display: grid;
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
         place-items: center;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #4f46e5, #0ea5e9);
-        color: white;
-        font-size: 1.45rem;
-        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.2);
+        color: #172554;
+        font-size: 2rem;
+        line-height: 1;
     }
 
     .primary-nav {
@@ -143,6 +142,10 @@
         color: #e2e8f0;
     }
 
+    body.dark-mode .site-brand-icon {
+        color: #93c5fd;
+    }
+
     body.dark-mode .primary-nav a:hover,
     body.dark-mode .primary-nav a:focus-visible,
     body.dark-mode .theme-toggle,
@@ -164,8 +167,8 @@
         }
 
         .site-brand-icon {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
         }
 
         .nav-menu-toggle {
