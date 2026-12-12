@@ -211,7 +211,7 @@
                         <span class="question-text">📏 Is there a file size limit?</span>
                         <span class="icon">▼</span>
                     </div>
-                    <div class="faq-answer">Yes, the maximum file size is 50MB. This ensures reasonable conversion times and server stability. For larger files, we recommend using desktop software.</div>
+                    <div class="faq-answer">Yes, the maximum file size is 500 MB. Larger files and some output formats may take several minutes to convert, especially when creating uncompressed WAV files.</div>
                 </div>
                 
                 <div class="faq-item" data-category="general" data-question="is it free?">

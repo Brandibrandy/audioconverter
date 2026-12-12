@@ -1,89 +1,181 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<footer style="background: #0f172a; color: #94a3b8; padding: 48px 24px 24px; margin-top: 60px;">
-    <div style="max-width: 1200px; margin: 0 auto;">
-        <!-- Footer Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
-            <!-- Brand Section -->
-            <div>
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                    <span style="font-size: 2rem;">🎵</span>
-                    <span style="font-size: 1.3rem; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                        Audio Converter
-                    </span>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <section class="footer-brand">
+                <a class="footer-logo" href="${pageContext.request.contextPath}/">
+                    <span aria-hidden="true">♫</span> Audio Converter
+                </a>
+                <p>Convert audio between popular formats with a simple, secure workflow.</p>
+                <a class="footer-contact" href="${pageContext.request.contextPath}/contact">Contact support <span aria-hidden="true">↗</span></a>
+            </section>
+
+            <nav class="footer-links" aria-label="Explore">
+                <h2>Explore</h2>
+                <a href="${pageContext.request.contextPath}/">Home</a>
+                <a href="${pageContext.request.contextPath}/about">About</a>
+                <a href="${pageContext.request.contextPath}/faq">Help &amp; FAQ</a>
+                <a href="${pageContext.request.contextPath}/contact">Contact</a>
+            </nav>
+
+            <nav class="footer-links" aria-label="Legal">
+                <h2>Legal</h2>
+                <a href="${pageContext.request.contextPath}/privacy">Privacy policy</a>
+                <a href="${pageContext.request.contextPath}/terms">Terms of service</a>
+            </nav>
+
+            <section class="footer-formats">
+                <h2>Supported formats</h2>
+                <div class="footer-format-list" aria-label="MP3, WAV, OGG, AAC, FLAC, M4A, WMA and OPUS">
+                    <span>MP3</span><span>WAV</span><span>OGG</span><span>AAC</span>
+                    <span>FLAC</span><span>M4A</span><span>WMA</span><span>OPUS</span>
                 </div>
-                <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 16px;">
-                    Free online audio converter supporting all major formats. Fast, secure, and no registration required.
-                </p>
-                <div style="display: flex; gap: 16px;">
-                    <a href="#" style="color: #94a3b8; text-decoration: none; font-size: 1.2rem; transition: all 0.3s ease;">🐦</a>
-                    <a href="#" style="color: #94a3b8; text-decoration: none; font-size: 1.2rem; transition: all 0.3s ease;">💬</a>
-                    <a href="#" style="color: #94a3b8; text-decoration: none; font-size: 1.2rem; transition: all 0.3s ease;">📧</a>
-                    <a href="#" style="color: #94a3b8; text-decoration: none; font-size: 1.2rem; transition: all 0.3s ease;">🐙</a>
-                </div>
-            </div>
-            
-            <!-- Quick Links -->
-            <div>
-                <h4 style="color: white; margin-bottom: 16px; font-size: 1rem; font-weight: 600;">Quick Links</h4>
-                <ul style="list-style: none;">
-                    <li style="margin-bottom: 10px;"><a href="${pageContext.request.contextPath}/" style="color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.3s ease;">Home</a></li>
-                    <li style="margin-bottom: 10px;"><a href="${pageContext.request.contextPath}/about" style="color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.3s ease;">About Us</a></li>
-                    <li style="margin-bottom: 10px;"><a href="${pageContext.request.contextPath}/faq" style="color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.3s ease;">FAQ</a></li>
-                    <li style="margin-bottom: 10px;"><a href="${pageContext.request.contextPath}/contact" style="color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.3s ease;">Contact</a></li>
-                </ul>
-            </div>
-            
-            <!-- Legal -->
-            <div>
-                <h4 style="color: white; margin-bottom: 16px; font-size: 1rem; font-weight: 600;">Legal</h4>
-                <ul style="list-style: none;">
-                    <li style="margin-bottom: 10px;"><a href="${pageContext.request.contextPath}/privacy" style="color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.3s ease;">Privacy Policy</a></li>
-                    <li style="margin-bottom: 10px;"><a href="${pageContext.request.contextPath}/terms" style="color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.3s ease;">Terms of Service</a></li>
-                </ul>
-            </div>
-            
-            <!-- Supported Formats -->
-            <div>
-                <h4 style="color: white; margin-bottom: 16px; font-size: 1rem; font-weight: 600;">Supported Formats</h4>
-                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                    <span style="background: #1e293b; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;">MP3</span>
-                    <span style="background: #1e293b; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;">WAV</span>
-                    <span style="background: #1e293b; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;">OGG</span>
-                    <span style="background: #1e293b; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;">AAC</span>
-                    <span style="background: #1e293b; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;">FLAC</span>
-                    <span style="background: #1e293b; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;">M4A</span>
-                    <span style="background: #1e293b; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;">WMA</span>
-                    <span style="background: #1e293b; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem;">OPUS</span>
-                </div>
-                <p style="font-size: 0.7rem; margin-top: 16px; color: #64748b;">
-                    Max file size: 50MB
-                </p>
-            </div>
+                <p>Files up to 500 MB</p>
+            </section>
         </div>
-        
-        <!-- Bottom Bar -->
-        <div style="border-top: 1px solid #1e293b; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-            <p style="font-size: 0.75rem;">&copy; 2025 Audio Converter. All rights reserved. Powered by FFmpeg.</p>
-            <div style="display: flex; gap: 16px;">
-                <a href="#" style="color: #64748b; text-decoration: none; font-size: 0.7rem;">Privacy</a>
-                <a href="#" style="color: #64748b; text-decoration: none; font-size: 0.7rem;">Terms</a>
-                <a href="#" style="color: #64748b; text-decoration: none; font-size: 0.7rem;">Cookies</a>
-            </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <%= java.time.Year.now().getValue() %> Audio Converter. Powered by FFmpeg.</p>
+            <p>Simple, reliable audio conversion.</p>
         </div>
     </div>
 </footer>
 
 <style>
-    footer a:hover {
-        color: #667eea !important;
-        transform: translateY(-2px);
-        display: inline-block;
+    .site-footer {
+        margin-top: 64px;
+        padding: 48px 24px 20px;
+        background: #101a31;
+        color: #a9b5ca;
     }
-    
-    @media (max-width: 768px) {
-        footer {
-            padding: 40px 20px 20px;
+
+    .footer-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(130px, 1fr));
+        gap: 36px;
+        padding-bottom: 36px;
+    }
+
+    .footer-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 14px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 750;
+        text-decoration: none;
+    }
+
+    .footer-logo span {
+        color: #93c5fd;
+        font-size: 1.5rem;
+    }
+
+    .footer-brand p,
+    .footer-formats p {
+        max-width: 300px;
+        margin: 0 0 14px;
+        color: #a9b5ca;
+        font-size: 0.87rem;
+        line-height: 1.7;
+    }
+
+    .footer-contact,
+    .footer-links a {
+        color: #cbd5e1;
+        font-size: 0.87rem;
+        text-decoration: none;
+        transition: color 160ms ease;
+    }
+
+    .footer-contact:hover,
+    .footer-links a:hover {
+        color: #93c5fd;
+    }
+
+    .footer-contact span {
+        margin-left: 4px;
+    }
+
+    .footer-links {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .footer-links h2,
+    .footer-formats h2 {
+        margin: 3px 0 6px;
+        color: white;
+        font-size: 0.88rem;
+        font-weight: 700;
+    }
+
+    .footer-format-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 12px;
+    }
+
+    .footer-format-list span {
+        padding: 5px 9px;
+        border: 1px solid #2a3851;
+        border-radius: 7px;
+        color: #d4deed;
+        font-size: 0.68rem;
+        font-weight: 650;
+    }
+
+    .footer-formats p {
+        margin: 0;
+        color: #8290a8;
+        font-size: 0.75rem;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 1px solid #28364d;
+        color: #8290a8;
+        font-size: 0.75rem;
+    }
+
+    .footer-bottom p {
+        margin: 0;
+    }
+
+    @media (max-width: 760px) {
+        .footer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px 24px;
         }
+    }
+
+    @media (max-width: 480px) {
+        .site-footer {
+            margin-top: 42px;
+            padding: 36px 20px 18px;
+        }
+
+        .footer-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 26px 18px;
+        }
+
+        .footer-brand {
+            grid-column: 1 / -1;
+        }
+
         .footer-bottom {
             flex-direction: column;
             text-align: center;

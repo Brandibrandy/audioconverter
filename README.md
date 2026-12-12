@@ -1,48 +1,41 @@
-# 🎵 Audio Converter
+# Audio Converter
 
-A professional web-based audio conversion tool that allows users to convert audio between multiple formats (MP3, WAV, OGG, AAC, FLAC, M4A, WMA, OPUS). Built with Java, Servlet, JSP, and FFmpeg.
+A Java web app for converting audio files between MP3, WAV, OGG, AAC, FLAC, M4A, WMA, and OPUS.
 
-## ✨ Features
+## Requirements
 
-- 🎵 **Convert between 8+ audio formats** - MP3, WAV, OGG, AAC, FLAC, M4A, WMA, OPUS
-- 📤 **Easy drag & drop upload** - Simple and intuitive interface
-- ⚡ **Fast conversion** - Powered by FFmpeg (5-15 seconds typical)
-- 🔒 **Secure & private** - Files auto-deleted after 1 hour
-- 📱 **Responsive design** - Works on desktop, tablet, and mobile
-- 🎯 **No registration required** - Completely free to use
-- 💾 **Session-based storage** - No database needed
+- JDK 11 or later
+- Maven
+- Apache Tomcat 9
+- FFmpeg and ffprobe on `PATH`
 
-## 📋 Supported Formats
+Tomcat is expected at `C:\tools\tomcat9`. Set `JAVA_HOME` to your installed JDK before starting Tomcat.
 
-| Format | Input | Output | Description |
-|--------|-------|--------|-------------|
-| MP3 | ✅ | ✅ | Most compatible format |
-| WAV | ✅ | ✅ | Uncompressed, studio quality |
-| OGG | ✅ | ✅ | Open source format |
-| AAC | ✅ | ✅ | Advanced Audio Coding |
-| FLAC | ✅ | ✅ | Lossless compression |
-| M4A | ✅ | ✅ | Apple audio format |
-| WMA | ✅ | ✅ | Windows Media Audio |
-| OPUS | ✅ | ✅ | Modern, high efficiency |
+## Run locally on Windows
 
-## 🛠️ Technology Stack
+Open Command Prompt in the project folder and run:
 
-- **Java 11** - Core language
-- **Servlet 4.0.1 (javax)** - Web layer
-- **JSP** - Views
-- **Maven** - Build tool
-- **FFmpeg** - Audio conversion engine
-- **Tomcat 9** - Servlet container
-- **Docker** - Containerization
+```bat
+cd /d C:\audio-converter
+mvn clean package
+set "JAVA_HOME=C:\Program Files\Java\jdk-25.0.2"
+set "CATALINA_HOME=C:\tools\tomcat9"
+copy /Y "target\audio-converter.war" "%CATALINA_HOME%\webapps\audio-converter.war"
+call "%CATALINA_HOME%\bin\startup.bat"
+```
 
-## 🚀 Deployment URLs
+If your JDK is installed in a different folder, change the `JAVA_HOME` path to that JDK's directory.
 
-Access the application at:
-- **Main page**: `/` or `/home` or `/audioconvert`
-- **About**: `/about`
-- **Contact**: `/contact`
-- **FAQ**: `/faq`
-- **Privacy**: `/privacy`
-- **Terms**: `/terms`
+Open [http://localhost:8080/audio-converter/](http://localhost:8080/audio-converter/).
 
-## 📁 Project Structure
+To stop Tomcat:
+
+```bat
+call "%CATALINA_HOME%\bin\shutdown.bat"
+```
+
+## Publish the Docker image
+
+The GitHub Actions workflow builds and publishes `bmmtechs/audioconverter` when code is pushed to a branch or a `v*` tag. It publishes the branch or release tag and a `sha-<commit>` tag; `latest` is updated for the default branch and version tags.
+
+Add a Docker Hub access token as the repository Actions secret `DOCKERHUB_TOKEN` under **Settings → Secrets and variables → Actions**. The workflow logs in as `bmmtechs` and uses the existing `Dockerfile`.

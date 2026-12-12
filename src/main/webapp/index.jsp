@@ -251,6 +251,10 @@
             content: "🎵";
             font-size: 0.8rem;
         }
+
+        .format-info:empty::before {
+            display: none;
+        }
         
         .convert-btn {
             width: 100%;
@@ -322,25 +326,35 @@
         
         /* Taller progress bar to show percentage clearly */
         .progress-bar {
+            position: relative;
             width: 100%;
             height: 36px;
             background: #e2e8f0;
             border-radius: 18px;
             overflow: hidden;
         }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .progress-label strong {
+            color: #4f46e5;
+            font-size: 0.95rem;
+            font-variant-numeric: tabular-nums;
+        }
         
         .progress-fill {
             width: 0%;
             height: 100%;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            transition: width 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
+            border-radius: inherit;
+            background: linear-gradient(100deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
+            transition: width 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
             position: relative;
             overflow: hidden;
         }
@@ -641,30 +655,300 @@
             .progress-bar { height: 32px; }
             .progress-fill { font-size: 0.8rem; }
         }
+
+        body {
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(199, 210, 254, 0.48), transparent 34rem),
+                radial-gradient(ellipse at 92% 10%, rgba(186, 230, 253, 0.38), transparent 30rem),
+                #f5f7fb;
+            color: #172033;
+            transition: background-color 180ms ease, color 180ms ease;
+        }
+
+        .container {
+            max-width: 820px;
+            padding: 30px 24px 12px;
+        }
+
+        .hero {
+            padding: 54px 20px 34px;
+            color: #172554;
+        }
+
+        .hero h1 {
+            margin-bottom: 14px;
+            font-size: clamp(2.15rem, 6vw, 3.45rem);
+            letter-spacing: -0.055em;
+        }
+
+        .hero p {
+            max-width: 580px;
+            margin: 0 auto;
+            color: #59677f;
+            font-size: clamp(1rem, 2.4vw, 1.15rem);
+            line-height: 1.7;
+        }
+
+        .main-card {
+            padding: clamp(22px, 5vw, 38px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 24px 64px rgba(30, 41, 59, 0.1), 0 3px 10px rgba(30, 41, 59, 0.04);
+        }
+
+        .upload-area {
+            border: 1.5px dashed #b9c5d8;
+            border-radius: 20px;
+            background: #f8faff;
+            transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+        }
+
+        .upload-area:hover,
+        .upload-area:focus-visible {
+            border-color: #6366f1;
+            background: #f1f4ff;
+            outline: none;
+        }
+
+        .upload-area.drag-over {
+            border-color: #0f9f8f;
+            background: #ecfdf8;
+        }
+
+        .upload-icon {
+            color: #4f46e5;
+        }
+
+        .format-section label {
+            margin-bottom: 12px;
+            color: #25324a;
+        }
+
+        .format-select {
+            min-height: 52px;
+            border: 1px solid #d8e0ec;
+            border-radius: 13px;
+            color: #263248;
+        }
+
+        .format-select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.13);
+        }
+
+        .convert-btn {
+            min-height: 54px;
+            border-radius: 13px;
+            background: linear-gradient(110deg, #4f46e5, #2563eb);
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.18);
+        }
+
+        .convert-btn:disabled {
+            box-shadow: none;
+        }
+
+        .supported-formats {
+            border-color: #e8edf5;
+        }
+
+        .badge {
+            padding: 7px 13px;
+            border: 1px solid #e1e7f0;
+            background: #f8faff;
+            color: #526078;
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.7rem;
+        }
+
+        .badge:hover {
+            border-color: transparent;
+        }
+
+        .page-toast {
+            top: 92px;
+            right: max(20px, calc((100vw - 1200px) / 2));
+            left: auto;
+            max-width: min(420px, calc(100vw - 32px));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #10b981;
+        }
+
+        .page-toast--error {
+            border-left-color: #f87171;
+        }
+
+        .page-toast--info {
+            border-left-color: #60a5fa;
+        }
+
+        .page-toast .toast-content {
+            padding: 14px 18px;
+        }
+
+        .page-toast .toast-message-text {
+            line-height: 1.45;
+        }
+
+        .footer-note {
+            color: #718096;
+            font-size: 0.78rem;
+        }
+
+        .error-message {
+            text-align: left;
+        }
+
+        .upload-area:focus-visible,
+        button:focus-visible,
+        a:focus-visible,
+        .badge:focus-visible {
+            outline: 3px solid rgba(79, 70, 229, 0.45);
+            outline-offset: 3px;
+        }
+
+        body.dark-mode {
+            background: #0b1220;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .hero,
+        body.dark-mode .hero h1,
+        body.dark-mode .format-section label,
+        body.dark-mode .upload-area h3,
+        body.dark-mode .supported-formats h4 {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .hero p,
+        body.dark-mode .footer-note,
+        body.dark-mode .upload-area p,
+        body.dark-mode .format-info {
+            color: #a7b4c8;
+        }
+
+        body.dark-mode .main-card {
+            border-color: #273449;
+            background: #131e31;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
+        }
+
+        body.dark-mode .upload-area,
+        body.dark-mode .inline-loading {
+            border-color: #3a4960;
+            background: #18253b;
+        }
+
+        body.dark-mode .format-select {
+            border-color: #3a4960;
+            background: #101a2b;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .supported-formats {
+            border-color: #2a3850;
+        }
+
+        body.dark-mode .badge {
+            border-color: #34445c;
+            background: #1a2940;
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .progress-bar {
+            background: #29374d;
+        }
+
+        body.dark-mode .progress-text,
+        body.dark-mode .time-elapsed {
+            color: #a7b4c8;
+        }
+
+        body.dark-mode .progress-label {
+            color: #a7b4c8;
+        }
+
+        body.dark-mode .progress-label strong {
+            color: #a5b4fc;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding-top: 18px;
+            }
+
+            .hero {
+                padding: 42px 12px 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px 14px 8px;
+            }
+
+            .hero {
+                padding: 38px 8px 24px;
+            }
+
+            .main-card {
+                padding: 20px 16px;
+                border-radius: 20px;
+            }
+
+            .upload-area {
+                padding: 38px 16px;
+            }
+
+            .page-toast {
+                top: auto;
+                right: 12px;
+                bottom: 14px;
+                left: 12px;
+                max-width: none;
+            }
+
+            .page-toast .toast-content {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
     <jsp:include page="header.jsp" />
-    <div id="pageToast" class="page-toast">
-                <div class="toast-content">
-                    <span class="toast-icon" id="toastIcon">✓</span>
-                    <span class="toast-message-text" id="toastMessage"></span>
-                </div>
-            </div>
+    <div id="pageToast" class="page-toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-content">
+            <span class="toast-icon" id="toastIcon" aria-hidden="true">✓</span>
+            <span class="toast-message-text" id="toastMessage"></span>
+        </div>
+    </div>
     
     <div class="container">
         <div class="hero">
             <h1>🎵 Audio Converter</h1>
-            <p>Convert any audio format faster with studio quality. No account needed</p>
+            <p>Convert your audio to the format you need. Fast, simple, and no account required.</p>
         </div>
         
         <div class="main-card">
             <!-- Upload Area -->
-            <div id="uploadArea" class="upload-area">
+            <div id="uploadArea" class="upload-area" role="button" tabindex="0"
+                 aria-label="Choose an audio file or drag and drop it here" aria-controls="fileInput">
                 <div class="upload-icon">🎧</div>
                 <h3>Click or drag & drop to upload</h3>
-                <p>MP3, WAV, OGG, AAC, FLAC, M4A, WMA, OPUS (Max 50MB)</p>
-                <input type="file" name="audioFile" id="fileInput" accept="audio/*">
+                <p>MP3, WAV, OGG, AAC, FLAC, M4A, WMA, OPUS (Max 500MB)</p>
+                <input type="file" name="audioFile" id="fileInput" accept=".mp3,.wav,.ogg,.aac,.flac,.m4a,.wma,.opus,audio/*">
             </div>
             
             <!-- File Info Card -->
@@ -688,7 +972,7 @@
             
             <!-- Format Selection -->
             <div class="format-section">
-                <label>🎯 Convert to</label>
+                <label for="targetFormat">🎯 Convert to</label>
                 <select id="targetFormat" class="format-select" required>
                     <option value="">Select format...</option>
                     <option value="mp3">MP3 — Most compatible, great quality</option>
@@ -721,8 +1005,14 @@
                     <div class="spinner-inner"></div>
                 </div>
                 <div class="progress-container">
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progressFill">0%</div>
+                    <div class="progress-label">
+                        <span>Conversion progress</span>
+                        <strong id="progressPercent">0%</strong>
+                    </div>
+                    <div class="progress-bar" id="progressBar" role="progressbar"
+                         aria-label="Audio conversion progress" aria-valuemin="0"
+                         aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 percent">
+                        <div class="progress-fill" id="progressFill"></div>
                     </div>
                     <div class="progress-text" id="progressText">Starting conversion...</div>
                     <div class="time-elapsed" id="timeElapsed">Elapsed: 0s</div>
@@ -743,23 +1033,23 @@
             <div class="supported-formats">
                 <h4>📋 Supported formats</h4>
                 <div class="format-badges">
-                    <span class="badge" onclick="selectFormat('mp3')">MP3</span>
-                    <span class="badge" onclick="selectFormat('wav')">WAV</span>
-                    <span class="badge" onclick="selectFormat('ogg')">OGG</span>
-                    <span class="badge" onclick="selectFormat('aac')">AAC</span>
-                    <span class="badge" onclick="selectFormat('flac')">FLAC</span>
-                    <span class="badge" onclick="selectFormat('m4a')">M4A</span>
-                    <span class="badge" onclick="selectFormat('wma')">WMA</span>
-                    <span class="badge" onclick="selectFormat('opus')">OPUS</span>
+                    <button class="badge" type="button" onclick="selectFormat('mp3')">MP3</button>
+                    <button class="badge" type="button" onclick="selectFormat('wav')">WAV</button>
+                    <button class="badge" type="button" onclick="selectFormat('ogg')">OGG</button>
+                    <button class="badge" type="button" onclick="selectFormat('aac')">AAC</button>
+                    <button class="badge" type="button" onclick="selectFormat('flac')">FLAC</button>
+                    <button class="badge" type="button" onclick="selectFormat('m4a')">M4A</button>
+                    <button class="badge" type="button" onclick="selectFormat('wma')">WMA</button>
+                    <button class="badge" type="button" onclick="selectFormat('opus')">OPUS</button>
                 </div>
             </div>
             
             <!-- Error Message -->
-            <div class="error-message" id="errorMessage"></div>
+            <div class="error-message" id="errorMessage" role="alert"></div>
         </div>
         
         <div class="footer-note">
-            🔒 Files auto-delete after 1 hour • 50MB max • No registration
+            500 MB maximum file size • No registration required
         </div>
     </div>
     
@@ -779,7 +1069,9 @@
         const errorMessage = document.getElementById('errorMessage');
         const conversionSection = document.getElementById('conversionSection');
         const successSection = document.getElementById('successSection');
+        const progressBar = document.getElementById('progressBar');
         const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
         const progressText = document.getElementById('progressText');
         const timeElapsed = document.getElementById('timeElapsed');
         const inlineLoading = document.getElementById('inlineLoading');
@@ -790,10 +1082,9 @@
         let selectedFile = null;
         let startTime = null;
         let elapsedInterval = null;
-        let progressInterval = null;
         let pollInterval = null;
-        let safetyTimeout = null;
         let toastTimeout = null;
+        let errorTimeout = null;
         
         const formatDescriptions = {
             'mp3': '🎵 MP3 — Most compatible, great quality',
@@ -806,35 +1097,23 @@
             'opus': '⚡ OPUS — Modern, low latency'
         };
         
-        // Show toast notification (fixed element like success section)
-        function showToast(message, icon = '✓') {
-            // Ensure message is never empty
-            if (!message || message === '' || message === undefined || message === null) {
-                console.warn('showToast called with empty message, using default');
-                message = 'Notification';
-            }
-            
-            // Clear any existing timeout
+        function showToast(message, icon = '✓', type = 'success') {
             if (toastTimeout) clearTimeout(toastTimeout);
-            
-            // Remove hide class if exists
-            pageToast.classList.remove('hide');
-            
-            // Update content
+            pageToast.classList.remove('page-toast--error', 'page-toast--info', 'hide');
+            if (type !== 'success') pageToast.classList.add('page-toast--' + type);
+            pageToast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+            pageToast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
             toastIcon.textContent = icon;
-            toastMessage.textContent = message;
-            
-            // Show the toast
+            toastMessage.textContent = message || 'Notification';
             pageToast.classList.add('show');
-            
-            // Auto hide after 3 seconds
+
             toastTimeout = setTimeout(() => {
+                pageToast.classList.remove('show');
                 pageToast.classList.add('hide');
-                setTimeout(() => {
-                    pageToast.classList.remove('show');
+                toastTimeout = setTimeout(() => {
                     pageToast.classList.remove('hide');
-                }, 500);
-            }, 3000);
+                }, 350);
+            }, 4000);
         }
         
         function selectFormat(format) {
@@ -855,6 +1134,12 @@
         });
         
         uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                fileInput.click();
+            }
+        });
         
         uploadArea.addEventListener('dragover', (e) => {
             e.preventDefault();
@@ -877,10 +1162,20 @@
         });
         
         function handleFileSelect(file) {
-            const maxSize = 50 * 1024 * 1024;
+            const maxSize = 500 * 1024 * 1024;
+            const extension = file.name.includes('.') ? file.name.split('.').pop().toLowerCase() : '';
             
             if (file.size > maxSize) {
-                showError('File too large. Maximum size is 50MB.');
+                fileInput.value = '';
+                checkFormValidity();
+                showError('File too large. Maximum size is 500MB.');
+                return;
+            }
+
+            if (!formatDescriptions[extension]) {
+                fileInput.value = '';
+                checkFormValidity();
+                showError('Unsupported audio format. Choose MP3, WAV, OGG, AAC, FLAC, M4A, WMA, or OPUS.');
                 return;
             }
             
@@ -888,7 +1183,7 @@
             
             displayFileName.textContent = file.name.length > 50 ? file.name.substring(0, 47) + '...' : file.name;
             displayFileSize.textContent = formatFileSize(file.size);
-            displayFileFormat.textContent = file.name.split('.').pop().toUpperCase();
+            displayFileFormat.textContent = extension.toUpperCase();
             
             uploadArea.style.opacity = '0';
             setTimeout(() => {
@@ -928,22 +1223,20 @@
             showToast('File selection cleared', '📁');
         }
         
-        function fullReset() {
-            if (progressInterval) clearInterval(progressInterval);
+        async function fullReset() {
             if (elapsedInterval) clearInterval(elapsedInterval);
-            if (pollInterval) clearInterval(pollInterval);
-            if (safetyTimeout) clearTimeout(safetyTimeout);
+            if (pollInterval) clearTimeout(pollInterval);
             
-            fetch('${pageContext.request.contextPath}/clear', { 
+            try {
+                const response = await fetch('${pageContext.request.contextPath}/clear', {
                 method: 'POST',
                 cache: 'no-store'
-            })
-            .then(() => {
+                });
+                if (!response.ok) throw new Error('Reset request failed.');
                 window.location.reload();
-            })
-            .catch(() => {
-                window.location.reload();
-            });
+            } catch (error) {
+                showError('Could not reset the conversion. Please try again.');
+            }
         }
         
         function resetAll() {
@@ -961,14 +1254,21 @@
         }
         
         function showError(message) {
-            errorMessage.innerHTML = message;
+            errorMessage.textContent = message;
             errorMessage.classList.add('show');
-            setTimeout(() => {
+            showToast(message, '!', 'error');
+            if (errorTimeout) clearTimeout(errorTimeout);
+            errorTimeout = setTimeout(() => {
                 errorMessage.classList.remove('show');
+                errorTimeout = null;
             }, 5000);
         }
         
-        function hideError() { errorMessage.classList.remove('show'); }
+        function hideError() {
+            errorMessage.classList.remove('show');
+            if (errorTimeout) clearTimeout(errorTimeout);
+            errorTimeout = null;
+        }
         
         function updateElapsedTime() {
             if (!startTime) return;
@@ -997,7 +1297,7 @@
                     startConversion();
                 } else {
                     convertBtn.disabled = false;
-                    showError('Upload failed. Please try again.');
+                    showError('Upload failed. Check the file and try again.');
                 }
             } catch (err) {
                 if (inlineLoading) inlineLoading.style.display = 'none';
@@ -1006,94 +1306,88 @@
             }
         }
         
-        function startConversion() {
-            if (progressInterval) clearInterval(progressInterval);
+        function stopConversionTimers() {
             if (elapsedInterval) clearInterval(elapsedInterval);
-            if (pollInterval) clearInterval(pollInterval);
-            if (safetyTimeout) clearTimeout(safetyTimeout);
+            if (pollInterval) clearTimeout(pollInterval);
+            elapsedInterval = null;
+            pollInterval = null;
+        }
+
+        function failConversion(message) {
+            stopConversionTimers();
+            conversionSection.style.display = 'none';
+            successSection.style.display = 'none';
+            convertBtn.disabled = !(selectedFile && targetFormat.value);
+            showError(message);
+        }
+
+        function renderProgress(value) {
+            const percentage = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+            progressFill.style.width = percentage + '%';
+            progressPercent.textContent = percentage + '%';
+            progressBar.setAttribute('aria-valuenow', String(percentage));
+            progressBar.setAttribute('aria-valuetext', percentage + ' percent');
+        }
+
+        function startConversion() {
+            stopConversionTimers();
             
             conversionSection.style.display = 'block';
             successSection.style.display = 'none';
+            renderProgress(0);
+            progressText.textContent = 'Preparing conversion...';
             startTime = Date.now();
             elapsedInterval = setInterval(updateElapsedTime, 1000);
-            
-            let progress = 0;
-            progressInterval = setInterval(() => {
-                if (progress < 95) {
-                    progress += Math.random() * 4;
-                    if (progress > 95) progress = 95;
-                    progressFill.style.width = progress + '%';
-                    progressFill.textContent = Math.floor(progress) + '%';
-                    if (progress < 25) progressText.textContent = 'Analyzing audio file...';
-                    else if (progress < 50) progressText.textContent = 'Converting audio format...';
-                    else if (progress < 75) progressText.textContent = 'Optimizing quality...';
-                    else progressText.textContent = 'Finalizing conversion...';
-                }
-            }, 1200);
             
             fetch('${pageContext.request.contextPath}/convert', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
             })
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) throw new Error('The conversion request was rejected.');
+                return res.json();
+            })
             .then(data => {
-                console.log("Conversion started:", data);
-                
                 if (data.started === true) {
-                    pollInterval = setInterval(async () => {
-                        try {
-                            const response = await fetch('${pageContext.request.contextPath}/convert', {
-                                cache: 'no-store',
-                                headers: { 'Cache-Control': 'no-cache' }
-                            });
-                            const pollData = await response.json();
-                            console.log("Poll response:", pollData);
-                            
-                            if (pollData.status === 'completed' || pollData.success === true) {
-                                clearInterval(progressInterval);
-                                clearInterval(pollInterval);
-                                clearInterval(elapsedInterval);
-                                if (safetyTimeout) clearTimeout(safetyTimeout);
-                                
-                                progressFill.style.width = '100%';
-                                progressFill.textContent = '100%';
-                                progressText.textContent = 'Conversion completed!';
-                                conversionSection.style.display = 'none';
-                                successSection.style.display = 'block';
-                                showToast('Conversion completed successfully!', '✅');
-                            } else if (pollData.status === 'failed') {
-                                clearInterval(progressInterval);
-                                clearInterval(pollInterval);
-                                clearInterval(elapsedInterval);
-                                if (safetyTimeout) clearTimeout(safetyTimeout);
-                                showError('Conversion failed. Please click "Convert another audio" to try again.');
-                            }
-                        } catch (err) {
-                            console.error('Poll error:', err);
-                        }
-                    }, 2000);
+                    pollConversionStatus();
                 } else {
-                    showError('Failed to start conversion');
+                    failConversion('Could not start the conversion. Please try again.');
                 }
             })
             .catch(err => {
-                clearInterval(progressInterval);
-                console.error('Start conversion error:', err);
-                showError('Failed to start conversion: ' + err.message);
+                failConversion(err.message || 'Could not start the conversion. Please try again.');
             });
-            
-            safetyTimeout = setTimeout(() => {
-                console.log("Safety timeout triggered");
-                if (progressInterval) clearInterval(progressInterval);
-                if (pollInterval) clearInterval(pollInterval);
-                if (elapsedInterval) clearInterval(elapsedInterval);
-                
-                if (successSection.style.display !== 'block') {
+        }
+
+        async function pollConversionStatus() {
+            try {
+                const response = await fetch('${pageContext.request.contextPath}/convert', {
+                    cache: 'no-store',
+                    headers: { 'Cache-Control': 'no-cache' }
+                });
+                if (!response.ok) throw new Error('Could not check conversion status.');
+
+                const pollData = await response.json();
+                renderProgress(pollData.progress);
+
+                if (pollData.status === 'completed' || pollData.success === true) {
+                    stopConversionTimers();
+                    renderProgress(100);
+                    progressText.textContent = 'Conversion completed!';
                     conversionSection.style.display = 'none';
                     successSection.style.display = 'block';
-                    successSection.innerHTML = '<p>⏱️ Conversion timed out</p><div><button onclick="resetAll()" class="btn-reset">🔄 Convert another audio</button></div>';
+                    showToast('Conversion completed successfully!', '✅');
+                } else if (pollData.status === 'failed') {
+                    failConversion('Conversion failed. Please try again.');
+                } else {
+                    progressText.textContent = pollData.progress >= 99
+                        ? 'Finalizing audio...'
+                        : 'Converting audio...';
+                    pollInterval = setTimeout(pollConversionStatus, 300);
                 }
-            }, 60000);
+            } catch (err) {
+                failConversion('Could not check conversion status. Please try again.');
+            }
         }
         
         function downloadFile() { 

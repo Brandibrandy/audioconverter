@@ -81,13 +81,14 @@ public class ConvertServlet extends HttpServlet {
             try {
                 System.out.println("Starting audio conversion in background thread...");
                 finalSession.setAttribute("conversionStatus", "processing");
-                finalSession.setAttribute("conversionProgress", 10);
+                finalSession.setAttribute("conversionProgress", 0);
                 
                 boolean success = conversionService.convertAudio(
                     finalInputPath,
                     finalOutputPath,
                     finalTargetFormat,
-                    finalSession.getId()
+                    finalSession.getId(),
+                    percentage -> finalSession.setAttribute("conversionProgress", percentage)
                 );
                 
                 System.out.println("Background conversion success: " + success);

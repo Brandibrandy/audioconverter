@@ -160,7 +160,7 @@
                 <ul>
                     <li>Make sure the audio file is not corrupted</li>
                     <li>Try a different output format</li>
-                    <li>Reduce the file size (max 50MB)</li>
+                    <li>Reduce the file size (max 500MB)</li>
                     <li>Try a shorter audio file</li>
                     
                 </ul>

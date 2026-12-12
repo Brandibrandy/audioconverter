@@ -242,7 +242,7 @@
                             What's the maximum file size?
                             <span class="toggle-icon">+</span>
                         </div>
-                        <div class="faq-answer">The maximum file size is 50MB for optimal performance on the free tier.</div>
+                        <div class="faq-answer">The maximum file size is 500 MB per file. Larger files may take longer to upload and convert.</div>
                     </div>
                     
                     <div class="faq-item">

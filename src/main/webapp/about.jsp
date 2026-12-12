@@ -218,7 +218,7 @@
                     <div class="stat-label">Audio Formats</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">50MB</div>
+                    <div class="stat-number">500MB</div>
                     <div class="stat-label">Max File Size</div>
                 </div>
                 <div class="stat-card">
@@ -233,9 +233,9 @@
             
             <div class="section">
                 <h2><span class="icon">🎯</span> How It Works</h2>
-                <p>1. Upload your audio file (max 50MB)</p>
+                <p>1. Upload your audio file (max 500MB)</p>
                 <p>2. Select the output format you want</p>
-                <p>3. Click Convert and wait a few seconds</p>
+                <p>3. Click Convert and follow the progress until it completes</p>
                 <p>4. Download your converted audio</p>
             </div>
             

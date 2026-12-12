@@ -20,7 +20,8 @@ import java.util.UUID;
 @WebServlet("/upload")
 public class UploadServlet extends HttpServlet {
     
-    private static final int MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB for audio
+    private static final long MAX_FILE_SIZE = 500L * 1024 * 1024;
+    private static final long MAX_REQUEST_SIZE = MAX_FILE_SIZE + 1024L * 1024;
     private static final int MEMORY_THRESHOLD = 10 * 1024 * 1024;
     
     @Override
@@ -41,7 +42,7 @@ public class UploadServlet extends HttpServlet {
         
         ServletFileUpload upload = new ServletFileUpload(factory);
         upload.setFileSizeMax(MAX_FILE_SIZE);
-        upload.setSizeMax(MAX_FILE_SIZE);
+        upload.setSizeMax(MAX_REQUEST_SIZE);
         
         try {
             List<FileItem> formItems = upload.parseRequest(request);
